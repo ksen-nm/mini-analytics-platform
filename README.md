@@ -6,6 +6,10 @@ It generates fake game telemetry events, streams them securely through Kafka/Red
 
 ## 🌟 Architecture Overview
 
+### 🎥 Pipeline Demo
+Watch the end-to-end flow of raw events arriving in MinIO, all the way to beautiful transformed dashboards in Metabase: 
+![Pipeline Demo Video](docs/pipeline_demo.webp)
+
 1. **Event Generator** (`services/event_generator`): Simulates player actions (`session_start`, `purchase`, `level_complete`, `session_end`) and actively triggers A/B experiments. Publishes to Redpanda (Kafka).
 2. **Data Processor** (`services/processor`): Consumes the streams, performs real-time fraud checking (e.g. extreme purchase amounts), and writes to raw storage.
 3. **Data Lake & Warehouse**:
